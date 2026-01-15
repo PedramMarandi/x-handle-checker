@@ -1,0 +1,91 @@
+/* Flagged handle highlighting */
+.xhc-flagged {
+  position: relative;
+  background: linear-gradient(90deg, rgba(255, 0, 0, 0.15) 0%, rgba(255, 0, 0, 0.05) 100%) !important;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.xhc-flagged::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #ff4444;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Mention highlighting in tweets */
+.xhc-flagged-mention {
+  background: rgba(255, 100, 100, 0.25) !important;
+  border-bottom: 2px solid #ff4444 !important;
+  text-decoration: none !important;
+}
+
+/* Warning badge */
+.xhc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  cursor: help;
+  vertical-align: middle;
+  animation: xhc-pulse 2s infinite;
+}
+
+/* Category-specific colors */
+.xhc-badge[data-category="IR-Network"] {
+  background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(201, 42, 42, 0.3);
+}
+
+.xhc-badge[data-category="MEK"] {
+  background: linear-gradient(135deg, #ffa726 0%, #e65100 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(230, 81, 0, 0.3);
+}
+
+/* Pulse animation */
+@keyframes xhc-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Style for flagged profile pages */
+[data-testid="UserName"] .xhc-flagged,
+[data-testid="User-Name"] .xhc-flagged {
+  background: rgba(255, 0, 0, 0.1) !important;
+}
+
+/* Warning banner for profile pages (added via JS if needed) */
+.xhc-profile-warning {
+  background: linear-gradient(90deg, #ff4444, #cc0000);
+  color: white;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+}
+
+/* Tooltip styles */
+.xhc-badge:hover {
+  transform: scale(1.05);
+  transition: transform 0.15s ease;
+}
