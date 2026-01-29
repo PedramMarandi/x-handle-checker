@@ -1,11 +1,15 @@
 const DATA_SOURCES = [
   {
-    url: 'https://raw.githubusercontent.com/goldenowlosint/Islamic-Republic-Influence-Networks/refs/heads/main/Data/IR-Network.json',
+    url: 'https://raw.githubusercontent.com/goldenowlosint/Islamic-Republic-Influence-Networks/refs/heads/main/Data/IR-X-Network.json',
     category: 'IR-Network'
   },
   {
     url: 'https://raw.githubusercontent.com/goldenowlosint/Islamic-Republic-Influence-Networks/refs/heads/main/Data/MEK.json',
     category: 'MEK'
+  },
+  {
+    url: 'https://raw.githubusercontent.com/goldenowlosint/Islamic-Republic-Influence-Networks/refs/heads/main/Data/White-Internet.json',
+    category: 'White-List'
   }
 ];
 
@@ -23,7 +27,7 @@ async function fetchHandles() {
 
       for (const user of data) {
         if (user.username) {
-          const username = user.username.toLowerCase();
+          const username = user.username.toLowerCase().replace('@', '');
           handles.set(username, {
             category: source.category,
             name: user.name || '',

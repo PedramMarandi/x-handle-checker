@@ -37,9 +37,15 @@ function createBadge(info) {
   badge.className = 'xhc-badge';
   badge.setAttribute('data-category', info.category);
   badge.title = `${info.category}\n${info.name || ''}\n${info.description ? info.description.substring(0, 100) + '...' : ''}`;
-  badge.textContent = info.category === 'IR-Network' ? 'Islamic Republic Supporter' : 'MEK';
+  badge.textContent = info.category;
 
-  const bgColor = info.category === 'IR-Network' ? '#c92a2a' : '#e65100';
+  const bgColors = {
+    'IR-Network': '#c92a2a',
+    'MEK': '#e65100',
+    'White-List': '#2e7d32'
+  };
+
+  const bgColor = bgColors[info.category];
 
   badge.style.cssText = `
     display: inline-flex !important;
